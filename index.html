@@ -1,66 +1,82 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GSC MUN — Model United Nations</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"> <!-- all styling lives in style.css --></head><body>
-<div id="bar"></div><div id="glow"></div><div class="blob b1"></div><div class="blob b2"></div>
-<!-- NAVIGATION -->
-<nav><b>GSC MUN</b><a href="#about">About</a><a href="#committees">Committees</a><a href="#timeline">Timeline</a><a href="#faq">FAQ</a><a class="btn sm" href="#register"><span>Register</span></a></nav>
+// GSC MUN script. Things you will probably edit are marked EDIT.
+(function(){
+// Shortcut: $('id') = document.getElementById('id')
+// PHONE STABILITY: iOS/Android address bars grow and shrink while scrolling, which changes innerHeight and makes the
+// committee slider jump. We only update VH on a real resize (width change or a big height change), not on toolbar wobble.
+var VH=innerHeight,VW=innerWidth;
+function fixVH(){if(innerWidth!==VW||Math.abs(innerHeight-VH)>140){VW=innerWidth;VH=innerHeight}}
+var $=function(i){return document.getElementById(i)};
+// ---- Word strip under the hero (EDIT the words in this list) ----
+var wd=['Diplomacy','Dialogue','Peace','Resolution','Consensus','Leadership'],h='';for(var k=0;k<4;k++)wd.forEach(function(w){h+=w+'<b>◆</b>'});$('m1').innerHTML=h;
+var ct='';for(k=0;k<24;k++)ct+='15 – 17 January 2027<b>◆</b>';document.querySelectorAll('.cs').forEach(function(e){e.innerHTML=ct+ct});
+// ---- Sponsors: EDIT here. Example: var SPONSORS=[{name:'Acme',logo:'assets/acme.png'}]; empty = placeholder slots ----
+var SPONSORS=[]; /* add {name:'Acme',logo:'data:image/...'} */
+var sl=SPONSORS.length?SPONSORS.map(function(s){return'<div class="sl"><img alt="'+s.name+'" src="'+s.logo+'"></div>'}):['','','','','',''].map(function(){return'<div class="sl ph">Sponsor slot</div>'});
+var hf='';while(hf.split('class="sl').length<9)hf+=sl.join('');$('st').innerHTML=hf+hf;
+// About paragraph: each word is wrapped so it lights up as you scroll
+var big=$('big'),ws=big.textContent.split(' ');big.innerHTML=ws.map(function(w){return'<span>'+w+'</span>'}).join(' ');var sp=big.children;
+// ---- COMMITTEES (EDIT): [short name, full name, description, gradient colours, unused icon] ----
+// Committee logos (files live in the assets/ folder)
+var LG={UNCSW:'assets/uncsw.png',UNSC:'assets/unsc.png',PNA:'assets/pna.png',UNHRC:'assets/unhrc.png',UNODC:'assets/unodc.png'};
+var C=[['UNODC','United Nations Office on Drugs and Crime','Confronting drugs, organised crime, corruption and terrorism through international cooperation.','#101a66,#4b6fd8','<path d="M32 6l20 12v28L32 58 12 46V18z"/><circle cx="32" cy="32" r="9"/><path d="M20 44l24-24"/>'],
+['UNHRC','United Nations Human Rights Council','Dignity, justice and equality, argued with evidence and conviction.','#2a2a8f,#7b63e0','<path d="M32 8v44M18 16h28M22 52h20"/><path d="M18 16l-9 18h18zM46 16l-9 18h18z"/>'],
+['UNCSW','Commission on the Status of Women','Advancing gender equality and the empowerment of women and girls worldwide.','#3a2a8c,#a08af0','<circle cx="32" cy="24" r="12"/><path d="M32 36v20M23 46h18"/>'],
+['UNSC','United Nations Security Council','Peace and security at the highest level: mandates, sanctions and the limits of consensus.','#0a1050,#3a2fa0','<path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z"/><path d="M32 20l4 8h8l-6 6 2 9-8-5-8 5 2-9-6-6h8z"/>'],
+['PNA','Pakistan National Assembly','Legislative debate in the lower house of Parliament: bills, motions and the business of governing.','#1c0f58,#7a4fd0','<path d="M8 24L32 8l24 16z"/><path d="M16 28v20M27 28v20M37 28v20M48 28v20M10 52h44"/>']];
 
-<!-- HERO -->
-<header class="hero">
-<div><div class="ey">Model United Nations</div>
-<h1><span class="w"><i style="animation-delay:.2s">Diplomacy,</i></span><span class="w"><i style="animation-delay:.4s">in <em>session.</em></i></span></h1>
-<p>GSC MUN convenes students to debate, negotiate and draft resolutions on the issues that shape our world.</p>
-<div class="cta"><a class="btn" href="#register"><span>Register now</span></a><a class="btn o" href="#committees"><span>Explore committees</span></a></div></div>
-<div class="art" id="art"><div class="aur"></div><div class="hl"></div>
-<img id="lg" alt="GSC MUN logo" src="assets/gsc-mun-logo.png">
-</div>
-</header>
-
-<!-- WORD STRIP (words set in script.js) -->
-<div class="mq"><div id="m1"></div></div>
-
-<!-- ABOUT + STATS: change the numbers with data-n="..." (data-s="+" adds a plus sign) -->
-<section id="about"><div class="wrap">
-<div class="ey rev">About</div><br>
-<p class="big" id="big">GSC MUN is a place where young delegates learn the craft of diplomacy: researching, speaking, negotiating and building consensus, with a shared hope for a more peaceful world.</p>
-
-<div class="stats rev" style="margin-top:70px"><div><div class="num" data-n="3">0</div><small>Ways to participate</small></div><div><div class="num" data-n="5" data-s="+">0</div><small>Committees</small></div><div><div class="num" data-n="1500" data-s="+">0</div><small>Delegates welcomed</small></div><div><div class="num" data-n="1">0</div><small>Shared mission</small></div></div>
-</div></section>
-
-<!-- COMMITTEES (panels are generated in script.js) -->
-<section id="committees" class="cm"><div class="stick"><div class="hd"><div class="ey">The debate floors</div><h2 class="rev">Five committees. One conference.</h2></div><div class="pns" id="pns"></div><div class="meter"><span id="ct"></span><div class="pg"><i id="pi"></i></div></div></div></section>
-
-<div class="tp"><div class="tape t1"><div class="cs"></div></div><div class="tape t2"><div class="cs"></div></div></div>
-
-<!-- TIMELINE: edit each step title and text -->
-<section id="timeline"><div class="wrap">
-<div class="ey rev">The journey</div><h2 class="rev">Timeline</h2>
-<div class="tl" id="tl"><span class="fl" id="fl"></span>
-<div class="s rev"><h3>Registrations open</h3><p>Choose your category and sign up below.</p></div>
-<div class="s rev"><h3>Committee allocation</h3><p>Countries and committees are shared with participants.</p></div>
-<div class="s rev"><h3>Research and preparation</h3><p>Background guides and position papers.</p></div>
-<div class="s rev"><h3>Conference days</h3><p>Opening ceremony, committee sessions, closing and awards. Dates to be announced.</p></div></div>
-</div></section>
-
-<!-- REGISTRATION (forms are generated in script.js) -->
-<section id="register"><div class="wrap" style="max-width:900px">
-<div class="ey rev">Join the conference</div><h2 class="rev">Registration portal</h2><p class="lead rev">Select how you would like to take part.</p>
-<div class="types rev" id="types"></div><div class="pan rev" id="pan"><p class="hint">Choose a category above to begin.</p></div>
-</div></section>
-
-<!-- SPONSORS (logos set in script.js) -->
-<section id="partners"><div class="wrap" style="padding-bottom:50px"><div class="ey rev">Partners</div><h2 class="rev">Our sponsors</h2><p class="lead rev">Organisations supporting GSC MUN will appear here.</p></div><div class="sp" id="sp"><div class="st" id="st"></div></div></section>
-
-<!-- FAQ: copy a <details> block to add a question -->
-<section id="faq"><div class="wrap" style="max-width:900px"><div class="ey rev">Good to know</div><h2 class="rev">Questions</h2>
-<div class="rev"><details><summary>What is the difference between the categories?</summary><p>Private delegates register individually, delegations register as a group under one institution, and observers attend without representing a country.</p></details>
-<details><summary>I have never done MUN. Can I join?</summary><p>Yes. First-timers are welcome, and background guides will help you prepare.</p></details>
-<details><summary>When will dates and fees be announced?</summary><p>They will be shared with registered participants and published on this site.</p></details></div></div></section>
-
-<!-- FOOTER -->
-<footer><img alt="" src="assets/gsc-mun-logo.png"><div class="serif">GSC MUN</div><p>Diplomacy · Dialogue · Peace</p></footer>
-
-<script src="script.js"></script></body></html>
+// ---- AGENDAS (EDIT): shown in the pop-up when someone presses "View agendas" ----
+var AG={
+UNCSW:['Strengthening Access to Justice for Women and Girls: Dismantling Structural Impunity, Elite Complicity, and Transnational Trafficking Networks in Light of the Unsealed Epstein Records','Addressing the Gendered Impacts of Climate-Induced Displacement and Resource Scarcity: Reforming Discriminatory Land Tenure Systems and Post-Colonial Economic Frameworks'],
+UNHRC:['Regulating Commercial Spyware and State-Sponsored Mass Surveillance: Upholding the Right to Privacy, Freedom of Expression, and Protection of Human Rights Defenders in the Digital Age','Eliminating Forced Labor and Environmental Degradation in Critical Mineral Supply Chains: Establishing Binding Corporate Due Diligence and State Accountability for the Global Green Transition'],
+UNSC:['Weaponisation of Outer Space and the Preservation of Orbital Security in an Era of Dual-Use Satellites','Securing Global Maritime Chokepoints and Freedom of Navigation in the Strait of Hormuz and Red Sea: Defining the Limits of UNSC Chapter VII Authorizations and Multinational Coalitions'],
+PNA:['Redrawing Pakistan’s Map: Creation of New Provinces and Constitutional Amendments','Digital Censorship vs. National Security: Reviewing PECA Amendments and Firewall Regulations'],
+UNODC:['Countering Criminal Governance: Addressing the Systemic Infiltration of State Institutions, Public Infrastructure, and Democratic Processes by Transnational Organized Crime','Overcrowded Prisons and the Nelson Mandela Rules: Defining Minimum Standards of Detention, Rehabilitation, and Alternatives to Custody in Developing and Developed States']};
+// Agenda pop-up open/close
+var ag=$('ag');
+function openAg(k){var c=C.filter(function(x){return x[0]===k})[0],n=k==='PNA'?['1','2']:['A','B'];
+$('agk').textContent=k;$('agt').textContent=c[1];
+$('agl').innerHTML=AG[k].map(function(t,i){return'<div class="ai"><b>Agenda '+n[i]+'</b><p>'+t+'</p></div>'}).join('');
+ag.hidden=false;document.documentElement.classList.add('noscroll');$('agx').focus()}
+function closeAg(){ag.hidden=true;document.documentElement.classList.remove('noscroll')}
+$('agx').onclick=closeAg;ag.addEventListener('click',function(e){if(e.target===ag)closeAg()});addEventListener('keydown',function(e){if(e.key==='Escape'&&!ag.hidden)closeAg()});
+// Build one panel per committee (logo, name, description)
+var pns=$('pns');C.forEach(function(c,i){var d=document.createElement('div');d.className='pn';d.style.background='linear-gradient(150deg,'+c[3]+')';
+d.innerHTML='<span class="lb"><b>'+c[0]+'</b></span><div class="pc"><div class="ic"><img alt="" src="'+LG[c[0]]+'"></div><small>0'+(i+1)+' / 0'+C.length+'</small><h3>'+c[0]+'</h3><h4>'+c[1]+'</h4><p>'+c[2]+'</p><button class="pill" type="button">View agendas</button></div>';
+d.querySelector('.pill').onclick=function(e){e.stopPropagation();openAg(c[0])};
+d.onclick=function(){var s=$('committees');scrollTo({top:s.offsetTop+i/(C.length-1)*(s.offsetHeight-VH),behavior:'smooth'})};var w=document.createElement('img');w.className='wm';w.alt='';w.src=LG[c[0]];d.appendChild(w);pns.appendChild(d)});
+var pn=pns.children,tg=0,cur=0,b1=document.querySelector('.b1'),b2=document.querySelector('.b2');
+document.querySelectorAll('h2').forEach(function(h){h.innerHTML=h.textContent.split(' ').map(function(w,i){return'<span class="hw"><i style="transition-delay:'+i*70+'ms">'+w+'</i></span>'}).join(' ')});
+// Runs on scroll: progress bar, about-text reveal, committee slider position, timeline line, blob parallax
+function upd(){var st=document.documentElement.scrollTop||document.body.scrollTop,H=VH;
+$('bar').style.width=(st/(document.documentElement.scrollHeight-H)*100)+'%';
+var r=big.getBoundingClientRect(),p=Math.min(1,Math.max(0,(H*.85-r.top)/(H*.55)));for(var i=0;i<sp.length;i++)sp[i].classList.toggle('on',i<p*sp.length+1&&p>0);
+var s=$('committees').getBoundingClientRect();tg=Math.min(1,Math.max(0,-s.top/(s.height-H)))*(C.length-1);
+var t=$('tl').getBoundingClientRect();$('fl').style.height=Math.min(t.height-12,Math.max(0,H*.6-t.top))+'px';
+b1.style.translate='0 '+st*.1+'px';b2.style.translate='0 '+(-st*.06)+'px'}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',function(){fixVH();upd()});upd();
+// Animation loop: smoothly grows the active committee panel and fades its content
+(function lp(){cur+=(tg-cur)*.08;for(var i=0;i<pn.length;i++){var k=Math.max(0,1-Math.abs(i-cur)),e=k*k*(3-2*k),c=pn[i].children;pn[i].style.flexGrow=(1+4.4*e).toFixed(3);c[1].style.opacity=Math.max(0,(e-.4)/.6);c[1].style.transform='translateY('+(1-e)*26+'px)';c[0].style.opacity=Math.max(0,1-e*2.2);c[2].style.opacity=(.16*e).toFixed(3);c[1].style.pointerEvents=e>.6?'auto':'none';c[1].querySelector('.ic').style.transform='scale('+(.7+.3*e)+') rotate('+(1-e)*-25+'deg)'}
+$('pi').style.width=(cur/(C.length-1)*100)+'%';var n=Math.round(cur);$('ct').textContent='0'+(n+1)+' / 0'+C.length;requestAnimationFrame(lp)})();
+document.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.28-2)+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
+document.addEventListener('pointermove',function(e){var k=e.target.closest&&e.target.closest('.ty');if(k){var r=k.getBoundingClientRect();k.style.setProperty('--mx',e.clientX-r.left+'px');k.style.setProperty('--my',e.clientY-r.top+'px')}});
+// ---- Fade-in on scroll + animated stat counters (numbers come from data-n in index.html) ----
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(function(n){var t=+n.dataset.n,s=n.dataset.s||'',v=0,id=setInterval(function(){v+=Math.max(1,t/40);if(v>=t){v=t;clearInterval(id)}n.textContent=Math.round(v)+s},30)});io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});
+// ---- Countdown under the hero text. EDIT the date here: new Date(year, month-1, day) ----
+var cd=$('cd'),T0=new Date(2027,0,15),T1=new Date(2027,0,18);
+function tick(){var n=new Date(),d=Math.ceil((T0-n)/864e5);cd.textContent=n>=T1?'':n>=T0?'Happening now':d===1?'Starts tomorrow':d+' days to go'}tick();setInterval(tick,36e5);
+// ---- Mouse effects: cursor glow and hero logo tilt ----
+var gl=$('glow'),lg=$('lg');addEventListener('pointermove',function(e){gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px';if(innerWidth>860){var x=(e.clientX/innerWidth-.5)*2,y=(e.clientY/VH-.5)*2;lg.style.transform='translate('+x*14+'px,'+y*10+'px) rotateY('+x*6+'deg)'}});
+// ---- REGISTRATION through GOOGLE FORMS (EDIT) ----
+var FORM_URL='';                       // paste your Google Form link here. It is used for every category.
+var FORM_URLS={pd:'',dl:'',ob:''};     // optional: a separate form per category (overrides FORM_URL above)
+var F={pd:['Private Delegate','Join solo. We assign your country and committee.'],
+dl:['Delegation','Register a group from your school or institution.'],
+ob:['Observer','Attend, watch the debate and take in the experience.']};
+var ty=$('types'),pan=$('pan'),ks=Object.keys(F);
+ks.forEach(function(k,i){var b=document.createElement('button');b.className='ty';b.type='button';b.innerHTML='<div class="no">0'+(i+1)+'</div><h3>'+F[k][0]+'</h3><p>'+F[k][1]+'</p>';b.onclick=function(){document.querySelectorAll('.ty').forEach(function(t){t.classList.remove('sel')});b.classList.add('sel');show(k)};ty.appendChild(b)});
+// Shows the Google Form button for the chosen category
+function show(k){var u=FORM_URLS[k]||FORM_URL;
+pan.innerHTML='<div class="go"><div class="ey">'+F[k][0]+'</div><h3>Register on Google Forms</h3><p>'+F[k][1]+' It takes a couple of minutes.</p>'+
+(u?'<a class="btn" href="'+u+'" target="_blank" rel="noopener"><span>Open the registration form</span></a><small>Opens in a new tab</small>':'<p class="hint">The registration link will be added soon.</p>')+'</div>'}
+})();
