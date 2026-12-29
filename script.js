@@ -1,4 +1,3 @@
-
 (function(){
 var VH=innerHeight,VW=innerWidth;
 function fixVH(){if(innerWidth!==VW||Math.abs(innerHeight-VH)>140){VW=innerWidth;VH=innerHeight}}
@@ -65,13 +64,14 @@ if(Math.abs(tg-cur)<.001)cur=tg;
 paint();
 if(cur!==tg)raf=requestAnimationFrame(step);else{raf=0;last=0}}
 function kick(){if(!raf)raf=requestAnimationFrame(step)}
+var snap;
 function upd(){
 queued=false;
 var H=VH,st=scrollY,r=big.getBoundingClientRect(),p=clamp((H*.85-r.top)/(H*.55));
 $('bar').style.transform='scaleX('+clamp(st/(document.documentElement.scrollHeight-innerHeight))+')';
 for(var i=0;i<sp.length;i++)sp[i].classList.toggle('on',i<p*sp.length+1&&p>0);
 var box=cm.getBoundingClientRect(),x=clamp(-box.top/(box.height-stick.offsetHeight))*(C.length-1),n=Math.floor(x);
-var f=x-n;tg=n+f*.45+smooth(f)*.55;kick();
+var f=x-n;tg=n+f*.45+smooth(f)*.55;clearTimeout(snap);snap=setTimeout(function(){tg=Math.round(tg);kick()},160);
 var t=$('tl').getBoundingClientRect();
 $('fl').style.transform='scaleY('+clamp((H*.6-t.top)/(t.height-12))+')';
 var active='';document.querySelectorAll('section[id]').forEach(function(s){if(s.getBoundingClientRect().top<H*.4)active='#'+s.id});
