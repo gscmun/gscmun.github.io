@@ -1,16 +1,9 @@
-/* GSC MUN stylesheet. Colours live in :root (section 1): change --pu for the purple accent, --ink for dark navy. */
-
-/* ========== 1. THEME: colours, fonts, base ========== */
 :root{--bg:#eaf0fb;--ink:#0a1050;--mu:#5a6590;--pu:#6d5bd0;--pu2:#b4a8f5;--wh:rgba(255,255,255,.7);--bd:rgba(10,16,80,.1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:linear-gradient(160deg,#f4f7fe,#e3ebfa 55%,#e9e4fa);color:var(--ink);font:400 16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
-@media(prefers-color-scheme:dark){
-  :root:not([data-x]){--x:0}
-}
 h1,h2,h3,.serif{font-family:Manrope,Inter,sans-serif;font-weight:700;letter-spacing:-.025em}
 
-/* ========== 2. BACKGROUND: floating blobs, scroll bar, cursor glow ========== */
 .blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;opacity:.55;animation:drift 18s ease-in-out infinite alternate}
 .b1{width:46vw;height:46vw;background:#b9a9ff;top:-12vw;right:-10vw}
 .b2{width:40vw;height:40vw;background:#9cc3ff;bottom:-14vw;left:-10vw;animation-delay:-8s}
@@ -19,14 +12,12 @@ section,header,footer,nav{position:relative;z-index:1}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pu),var(--ink));z-index:50}
 #glow{position:fixed;width:340px;height:340px;margin:-170px;border-radius:50%;background:radial-gradient(circle,rgba(109,91,208,.18),transparent 65%);pointer-events:none;z-index:0}
 
-/* ========== 3. NAVIGATION BAR ========== */
 nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:28px;padding:10px 12px 10px 24px;border-radius:99px;background:var(--wh);backdrop-filter:blur(18px);border:1px solid var(--bd);box-shadow:0 10px 40px rgba(10,16,80,.08);white-space:nowrap;animation:down 1s .2s both cubic-bezier(.2,.8,.2,1)}
 @keyframes down{from{opacity:0;transform:translate(-50%,-30px)}}
 nav b{font:700 18px Manrope;letter-spacing:.08em}
 nav a{color:var(--mu);text-decoration:none;font-size:14px;transition:.3s}
 nav a:hover{color:var(--ink)}
 
-/* ========== 4. BUTTONS ========== */
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:14px 30px;border-radius:99px;font:500 15px Inter;color:#fff;background:var(--ink);text-decoration:none;position:relative;overflow:hidden;transition:.4s}
 .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--pu),#8f7ff0);transform:translateX(-101%);transition:.5s cubic-bezier(.2,.8,.2,1)}
 .btn:hover::before{transform:none}
@@ -36,7 +27,6 @@ nav a:hover{color:var(--ink)}
 .btn.o:hover{color:#fff}
 .btn.sm{padding:9px 22px;font-size:14px}
 
-/* ========== 5. HERO (top of page) ========== */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:3vw;padding:130px 7vw 70px;max-width:1300px;margin:auto}
 .ey{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--pu);font-weight:600;display:flex;align-items:center;gap:14px}
 .ey::before{content:"";width:40px;height:1px;background:var(--pu)}
@@ -51,14 +41,8 @@ nav a:hover{color:var(--ink)}
 .art{position:relative;display:grid;place-items:center;aspect-ratio:1;animation:fade 1.4s .4s both}
 .art img{width:72%;position:relative;z-index:2;animation:fl 7s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(10,16,80,.25));transition:transform .2s}
 @keyframes fl{50%{translate:0 -16px}}
-.rg{position:absolute;border-radius:50%;border:1px solid rgba(109,91,208,.35);animation:sp 50s linear infinite}
-.rg:nth-child(1){inset:4%;border-style:dashed}
-.rg:nth-child(2){inset:-6%;animation-direction:reverse;animation-duration:80s}
-.rg::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--pu);box-shadow:0 0 18px var(--pu)}
 @keyframes sp{to{transform:rotate(360deg)}}
-.disc{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,rgba(255,255,255,.4) 55%,rgba(180,168,245,.35));box-shadow:0 40px 80px rgba(109,91,208,.2);z-index:1}
 
-/* ========== 6. ABOUT SECTION + STATS BAND ========== */
 .wrap{max-width:1150px;margin:auto;padding:110px 7vw}
 h2{font-size:clamp(34px,5vw,60px);line-height:1.08;margin:14px 0 18px}
 .lead{color:var(--mu);max-width:600px}
@@ -72,32 +56,18 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.08;margin:14px 0 18px}
 .num{font:600 54px Manrope;color:var(--pu)}
 .stats small{color:var(--mu)}
 
-/* ========== 7. SCROLLING WORD STRIP ========== */
 .mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--bd);padding:18px 0;background:rgba(255,255,255,.4)}
 .mq div{display:inline-block;animation:mq 50s linear infinite;font:700 12px Manrope;letter-spacing:.34em;text-transform:uppercase;color:var(--mu)}
 .mq b{color:var(--pu);margin:0 34px;font-size:8px;vertical-align:2px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* ========== 8. COMMITTEE CARDS (old layout, partly replaced by section 17) ========== */
 .cm{height:480vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:3vw;padding:0 7vw;overflow:hidden;max-width:1400px;margin:auto}
-.cn{font:600 clamp(34px,4.4vw,58px)/1.1 Manrope;margin:16px 0 14px;min-height:2.2em;transition:opacity .3s}
-.cd{color:var(--mu);min-height:5em;max-width:420px}
 .pg{height:2px;background:var(--bd);margin:26px 0 12px;max-width:360px}
 .pg i{display:block;height:100%;width:0;background:var(--pu)}
 .ct{font:600 14px Manrope;letter-spacing:.2em;color:var(--mu)}
-.deck{position:relative;height:72vh;overflow:hidden;padding-bottom:46px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-.trk{height:100%;display:flex;gap:26px;will-change:transform}
-.cr{position:relative;flex:none;width:min(340px,72vw);border-radius:26px;overflow:hidden;color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 70px rgba(10,16,80,.28);will-change:transform}
-.cr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 1px,transparent 1px 22px),radial-gradient(circle at 80% 15%,rgba(255,255,255,.35),transparent 45%)}
-.cr::after{content:"";position:absolute;width:140%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.25);right:-70%;bottom:-40%;box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 90px rgba(255,255,255,.04)}
-.cr *{position:relative;z-index:1}
-.cr small{letter-spacing:.3em;font-size:11px;text-transform:uppercase;opacity:.8}
-.cr h3{font-size:clamp(30px,3.4vw,44px);line-height:1.05}
-.cr .nm{font:600 80px/1 Manrope;opacity:.25}
 .tp{position:relative;height:300px;overflow:hidden;margin:20px 0}
 
-/* ========== 9. "COMING SOON" TAPES + TIMELINE ========== */
 .tape{position:absolute;left:-10%;width:120%;white-space:nowrap;padding:16px 0;box-shadow:0 12px 30px rgba(10,16,80,.2)}
 .tape div{display:inline-block;animation:mq 28s linear infinite;font:800 13px Manrope;letter-spacing:.34em;text-transform:uppercase}
 .tape b{margin:0 30px;opacity:.6}
@@ -112,60 +82,30 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.08;margin:14px 0 18px}
 .tl h3{font-size:22px}
 .tl p{color:var(--mu)}
 
-/* ========== 10. REGISTRATION: category cards, form, success message ========== */
-.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:44px 0 30px}
-.ty{text-align:left;font:inherit;color:inherit;cursor:pointer;padding:30px;border-radius:24px;background:var(--wh);border:1px solid var(--bd);backdrop-filter:blur(10px);transition:.5s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
-.ty:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(10,16,80,.12)}
-.ty.sel{background:var(--ink);color:#fff;transform:translateY(-8px);box-shadow:0 24px 60px rgba(10,16,80,.3)}
-.ty .no{font:600 14px Manrope;color:var(--pu);letter-spacing:.2em}
-.ty.sel .no{color:var(--pu2)}
-.ty h3{font-size:26px;margin:14px 0 6px}
-.ty p{font-size:14px;color:var(--mu)}
-.ty.sel p{color:#c8cffa}
 .pan{background:var(--wh);border:1px solid var(--bd);border-radius:28px;padding:36px;backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(10,16,80,.08);min-height:120px}
 .hint{color:var(--mu);text-align:center}
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;animation:fade .7s}
-label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:6px;font-weight:500}
-.full{grid-column:1/-1}
-input,select,textarea{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 16px;color:var(--ink);font:15px Inter;outline:none;transition:.3s;width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--pu);box-shadow:0 0 0 4px rgba(109,91,208,.15)}
-.ok{text-align:center;padding:20px;animation:fade .7s}
-.ok .ref{font:600 34px Manrope;color:var(--pu);letter-spacing:.12em;margin:10px 0}
-.ok p{color:var(--mu)}
-.ck{width:84px;margin-bottom:10px}
-.ck circle,.ck path{fill:none;stroke:var(--pu);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:dr 1s forwards}
-.ck path{stroke-dasharray:60;stroke-dashoffset:60;animation-delay:.7s}
-@keyframes dr{to{stroke-dashoffset:0}}
 
-/* ========== 11. FAQ ========== */
 details{border-bottom:1px solid var(--bd);padding:22px 0}
 summary{cursor:pointer;font:600 20px Manrope;list-style:none}
 summary::after{content:"+";float:right;color:var(--pu);transition:.3s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--mu);margin-top:10px;max-width:700px}
 
-/* ========== 12. FOOTER ========== */
 footer{background:var(--ink);color:#c8cffa;text-align:center;padding:70px 7vw calc(40px + env(safe-area-inset-bottom,0px));margin-top:60px}
 footer img{width:80px;filter:brightness(0) invert(1);margin-bottom:14px}
 footer .serif{font-size:28px;color:#fff}
 
-/* ========== 13. RESPONSIVE + REDUCED MOTION ========== */
 @media(max-width:860px){
   nav a:not(.btn){display:none}
   nav{gap:14px}
   .stick{grid-template-columns:1fr;align-content:center;gap:0}
-  .deck{height:52vh}
-  .cn{min-height:1.3em;font-size:30px}
-  .cd{min-height:4em;font-size:14px}
   .pg{margin:12px 0 6px}
-  form{grid-template-columns:1fr}
   .cm{height:420vh}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
 
-/* ========== 14. HERO GLOW RINGS + SPONSOR STRIP ========== */
 .aur{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(from 0deg,#b4a8f5,#9cc3ff,#fff,#cbbdff,#b4a8f5);filter:blur(46px);opacity:.75;animation:sp 22s linear infinite}
 .hl{position:absolute;inset:2%;border-radius:50%;border:1px solid rgba(109,91,208,.22)}
 .sp{overflow:hidden;padding:6px 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -187,15 +127,13 @@ footer .serif{font-size:28px;color:#fff}
   .stats div{padding:24px 20px}
   .num{font-size:40px}
   .sl{width:160px;height:80px}
-  .ty{padding:24px}
   .pan{padding:24px 20px}
   nav{padding:8px 8px 8px 18px}
 }
 
-/* ========== 15. COMMITTEE PANELS (the sliding accordion: this is the live layout) ========== */
 .stick{align-items:stretch;width:100%}
 .pns,.meter,.hd{width:100%}
-.cm{height:430vh}
+.cm{height:380vh}
 h2.rev{opacity:1;filter:none;transform:none}
 .hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}
 .hw i{display:inline-block;font-style:normal;transform:translateY(112%);transition:1.1s cubic-bezier(.16,1,.3,1)}
@@ -218,10 +156,6 @@ h2.in .hw i{transform:none}
 .meter{display:flex;align-items:center;gap:18px}
 .meter .pg{flex:1;margin:0;max-width:none}
 #ct{font:700 13px Manrope;letter-spacing:.2em;color:var(--mu)}
-.ty::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(109,91,208,.15),transparent 60%);opacity:0;transition:.4s}
-.ty:hover::before{opacity:1}
-.ty>*{position:relative}
-.ty.sel::before{display:none}
 @media(max-width:860px){
   .cm{height:400vh}
   .stick{padding:84px 5vw 20px;gap:14px}
@@ -236,7 +170,6 @@ h2.in .hw i{transform:none}
   .pc p{font-size:13px;margin-bottom:12px}
 }
 
-/* ========== 16. LATER FIXES / OVERRIDES (these win over rules above) ========== */
 .stats>div{background:transparent}
 .stats{background:linear-gradient(135deg,#0a1050,#2d2a9a 70%,#5b4bc4);border:0;gap:0;box-shadow:0 40px 80px rgba(10,16,80,.25)}
 .stats>div{padding:42px 30px;border-right:1px solid rgba(255,255,255,.14);position:relative}
@@ -248,7 +181,6 @@ h2.in .hw i{transform:none}
 @media(max-width:860px){
   .ic{width:56px!important;height:56px!important}
   .stats>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
-  .sk div+div{border-left:0;padding-left:0}
 }
 .stats .num{background:none;padding:0}
 .stats>div{background:none}
@@ -259,7 +191,6 @@ h2.in .hw i{transform:none}
   .stats>div:nth-child(n+3){border-bottom:0}
 }
 
-/* committee logo size + faint watermark behind each panel */
 .ic{width:auto!important;height:auto!important;border:0!important;background:none!important;backdrop-filter:none!important;border-radius:0!important;display:block!important;margin-bottom:26px!important}
 .ic img{width:auto!important;height:clamp(96px,16vh,150px)!important;max-width:200px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(0,0,0,.35))}
 .wm{position:absolute;right:-6%;top:50%;height:88%;width:56%;object-fit:contain;object-position:right center;transform:translateY(-50%);opacity:0;pointer-events:none;filter:blur(.3px)}
@@ -268,23 +199,21 @@ h2.in .hw i{transform:none}
   .wm{height:70%;width:60%;right:-12%;top:62%}
 }
 
-/* ========== 17. PHONES: layout fixes + stability (added) ========== */
 html,body{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wm{filter:none}
-/* touch devices: no cursor glow, no hover jumps */
+
 @media(hover:none){#glow{display:none}.btn:hover,.ty:hover,.sl:hover{transform:none}.ty.sel{transform:none}}
 @media(max-width:860px){
-  /* heavy effects cost battery and cause scroll lag on phones */
+  
   .blob{filter:blur(50px);animation:none;opacity:.45}
   .rev{filter:none;transform:translateY(28px);transition-duration:.8s}
   .aur{filter:blur(30px)}
-  /* iOS zooms the page when an input font is under 16px */
-  input,select,textarea{font-size:16px}
-  /* use the stable "small" viewport height so the page does not jump with the browser toolbar */
+  
+  
   .cm{height:calc(380 * 1svh)}
   .stick{height:100svh;padding:88px 5vw 18px;gap:12px}
   .pns{height:calc(100svh - 215px)}
-  /* committee panel: logo sits top-right so it never pushes the text out of the panel */
+  
   .pc{padding:20px 20px 22px}
   .ic{position:absolute!important;top:18px;right:18px;margin:0!important}
   .ic img{height:54px!important;max-width:90px}
@@ -297,15 +226,13 @@ html,body{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media(max-width:380px){.pc h3{font-size:24px}.pc p{font-size:12.5px}}
 
-/* ========== 18. DATES, AGENDA POP-UP, GOOGLE FORM PANEL (added) ========== */
-/* date pill under the hero text */
 .when{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 26px;padding:10px 20px;border-radius:99px;background:var(--wh);border:1px solid var(--bd);font:600 15px Manrope;color:var(--ink)}
 .when span{color:var(--pu);font-weight:600}.when span:empty{display:none}
 .when span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pu);margin-right:12px;vertical-align:middle}
-/* "View agendas" button inside each committee panel */
+
 button.pill{cursor:pointer;background:rgba(255,255,255,.12);color:#fff;font-family:inherit;transition:.3s}
 button.pill:hover{background:rgba(255,255,255,.25)}
-/* agenda pop-up (centered card on desktop, bottom sheet on phones) */
+
 .ag{position:fixed;inset:0;z-index:100;background:rgba(10,16,80,.55);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;animation:fade .3s}
 .ag[hidden]{display:none}
 .agb{position:relative;width:min(680px,100%);max-height:86vh;max-height:86svh;overflow:auto;overscroll-behavior:contain;background:#f7f8ff;border-radius:28px;padding:36px;box-shadow:0 40px 100px rgba(10,16,80,.4)}
@@ -314,7 +241,7 @@ button.pill:hover{background:rgba(255,255,255,.25)}
 .ai{padding:18px 0;border-top:1px solid var(--bd)}.ai b{font:700 12px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--pu)}
 .ai p{margin-top:8px;font-size:16px;line-height:1.55;color:var(--ink)}
 html.noscroll{overflow:hidden}
-/* Google Form panel in the registration section */
+
 .go{text-align:center;padding:14px 8px}.go h3{font-size:28px;margin:10px 0 8px}.go p{color:var(--mu);max-width:460px;margin:0 auto 22px}
 .go small{display:block;margin-top:14px;color:var(--mu);font-size:13px}.go .hint{margin-bottom:0}
 @media(max-width:860px){
@@ -325,3 +252,68 @@ html.noscroll{overflow:hidden}
   .when{font-size:14px;padding:9px 16px}
   .pan{padding:24px 18px}
 }
+
+#bar{width:100%;transform:scaleX(0);transform-origin:left}
+.pg i{width:100%;transform:scaleX(0);transform-origin:left}
+.tl .fl{height:auto;bottom:6px;transform:scaleY(0);transform-origin:top;transition:transform .25s linear}
+nav a.now{color:var(--pu);font-weight:600}
+.st{gap:0;animation-duration:40s}
+.sl{margin-right:22px;width:220px;height:124px;background:#fff;box-shadow:0 8px 24px rgba(10,16,80,.06)}
+.sl img{max-width:84%;max-height:80%;width:auto;height:auto;object-fit:contain;filter:none;opacity:1}
+.ag{animation:dim .3s both}
+.agb{animation:pop .45s cubic-bezier(.16,1,.3,1) both}
+.ag.out{animation:dim .26s reverse both}
+.ag.out .agb{animation:pop .26s reverse both}
+.ai{animation:fade .5s .1s both}.ai+.ai{animation-delay:.18s}
+@keyframes dim{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:hidden;transition:height .4s cubic-bezier(.2,.8,.2,1),content-visibility .4s allow-discrete}
+details[open]::details-content{height:auto}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--pu);outline-offset:3px}
+@media(max-width:860px){
+.pns{display:block;position:relative;overflow:hidden;border-radius:18px;height:calc(100svh - 215px)}
+.pn{position:absolute;top:0;left:0;width:100%;min-height:0;border-radius:18px;box-shadow:0 -6px 16px rgba(10,16,80,.28);will-change:transform;backface-visibility:hidden;contain:layout paint}
+.lb{bottom:auto;height:50px}
+.pc{will-change:transform,opacity}
+.pill{backdrop-filter:none}
+.ag{backdrop-filter:none}
+.agb{animation-name:sheet}
+.ag.out .agb{animation-name:sheet}
+.sl{width:170px;height:100px;margin-right:14px}
+.mq div,.tape div,.st{will-change:transform}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media(max-width:860px) and (max-height:640px){.pc p{display:none}}
+@media(max-width:860px) and (max-height:480px){.pc h4{display:none}.ic{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.hw i{transform:none}
+.st{width:auto;flex-wrap:wrap;justify-content:center;row-gap:16px}
+.sl.dup{display:none}
+details::details-content{transition:none}
+}
+
+.sl{display:flex;align-items:center;justify-content:center;padding:12px 18px;overflow:hidden}
+.sl img{width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain}
+.blob{filter:none;animation:none;opacity:.5}
+.b1{background:radial-gradient(closest-side,#b9a9ff,transparent)}
+.b2{background:radial-gradient(closest-side,#9cc3ff,transparent)}
+.aur{filter:none;opacity:.8;-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent);mask-image:radial-gradient(closest-side,#000 35%,transparent);will-change:transform}
+nav{backdrop-filter:none;background:rgba(255,255,255,.94)}
+.pan{backdrop-filter:none}
+.rev{filter:none;transform:translateY(32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+#glow{left:0;top:0;will-change:transform}
+.art img{will-change:transform,translate}
+.off *{animation-play-state:paused!important}
+.ic{backdrop-filter:none}
+.ic img{filter:none}
+.pill{backdrop-filter:none}
+@media(min-width:861px){
+.pns{display:block;position:relative;overflow:hidden;border-radius:24px}
+.pn{position:absolute;top:0;left:0;height:100%;box-shadow:-8px 0 20px rgba(10,16,80,.25);will-change:transform;contain:layout paint}
+.lb{right:auto;width:84px}
+.pc{width:min(480px,100%)}
+}
+#veil{position:fixed;inset:0;z-index:30;background:#eaf0fb;opacity:0;pointer-events:none;transition:opacity .22s}
+#veil.on{opacity:1}
