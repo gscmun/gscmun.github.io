@@ -317,3 +317,5 @@ nav{backdrop-filter:none;background:rgba(255,255,255,.94)}
 }
 #veil{position:fixed;inset:0;z-index:30;background:#eaf0fb;opacity:0;pointer-events:none;transition:opacity .22s}
 #veil.on{opacity:1}
+@media(hover:none){.btn::before{display:none}.btn:hover{box-shadow:none}.btn.o:hover{color:var(--ink)}.btn:active{transform:scale(.97)}}
+@media(max-width:860px){body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 76px);background:linear-gradient(#f4f7fe 45%,rgba(244,247,254,0));z-index:30;pointer-events:none}}
