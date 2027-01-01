@@ -4,7 +4,7 @@ function fixVH(){if(innerWidth!==VW||Math.abs(innerHeight-VH)>140){VW=innerWidth
 var $=function(i){return document.getElementById(i)};
 var wd=['Diplomacy','Dialogue','Peace','Resolution','Consensus','Leadership'],h='';for(var k=0;k<4;k++)wd.forEach(function(w){h+=w+'<b>◆</b>'});$('m1').innerHTML=h;
 var ct='';for(k=0;k<24;k++)ct+='15 – 17 January 2027<b>◆</b>';document.querySelectorAll('.cs').forEach(function(e){e.innerHTML=ct+ct});
-var SPONSORS=[{name:'Jetour',logo:'assets/1.png'},{name:'Dar Ceramics',logo:'assets/2.jpeg'},{name:'Ayub Shafi Dairy Farm',logo:'assets/3.jpeg'},{name:'Sitara Jewellers',logo:'assets/4.png'},{name:'Suleman Sweets & Bakers',logo:'assets/5.png'}];
+var SPONSORS=[{name:'Jetour',logo:'assets/1.png'},{name:'Dar Ceramics',logo:'assets/2.jpeg'},{name:'Ayub Shafi Dairy Farm',logo:'assets/3.jpeg'},{name:'Sitara Jewellers',logo:'assets/4.png'},{name:'Suleman Sweets & Bakers',logo:'assets/5.png'},{name:'Second Cup Coffee Company',logo:'assets/6.jpeg'},{name:'Inspire',logo:'assets/7.jpeg'},{name:'Shahzad Collection',logo:'assets/8.jpeg'}];
 var one=SPONSORS.map(function(s){return'<div class="sl"><img alt="'+s.name+'" src="'+s.logo+'" decoding="async"></div>'}).join('');
 var half=one+one;$('st').innerHTML=half+half.replace(/<div class="sl">/g,'<div class="sl dup" aria-hidden="true">');
 var big=$('big'),ws=big.textContent.split(' ');big.innerHTML=ws.map(function(w){return'<span>'+w+'</span>'}).join(' ');var sp=big.children;
@@ -109,4 +109,26 @@ function mark(){var best=0;for(var i=1;i<pn.length;i++)if(Math.abs(centre(pn[i])
 for(i=0;i<dots.children.length;i++)dots.children[i].classList.toggle('on',i===best)}
 C.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+c[0]);b.onclick=function(){pns.scrollTo({left:centre(pn[i]),behavior:'smooth'})};dots.appendChild(b)});
 pns.addEventListener('scroll',mark,{passive:true});mark();
+var rail=$('sp'),track=$('st'),pos=0,prev=0,until=0,hover=false,drag=null,seen=false;
+function loopW(){return track.scrollWidth/2}
+function wrap(v){var w=loopW();return w?((v%w)+w)%w:0}
+function hold(){until=performance.now()+1500}
+new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(rail);
+rail.addEventListener('touchstart',hold,{passive:true});
+rail.addEventListener('touchmove',hold,{passive:true});
+rail.addEventListener('touchend',hold,{passive:true});
+rail.addEventListener('wheel',hold,{passive:true});
+rail.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
+rail.addEventListener('pointerleave',function(){hover=false});
+rail.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button)return;e.preventDefault();drag={x:e.clientX,s:rail.scrollLeft};rail.setPointerCapture(e.pointerId);rail.classList.add('drag')});
+rail.addEventListener('pointermove',function(e){if(drag)rail.scrollLeft=wrap(drag.s+drag.x-e.clientX)});
+function drop(){if(!drag)return;drag=null;rail.classList.remove('drag');hold()}
+rail.addEventListener('pointerup',drop);rail.addEventListener('pointercancel',drop);
+function roll(t){
+var dt=prev?Math.min(64,t-prev):0;prev=t;
+if(seen&&!calm.matches){
+if(!drag&&!hover&&t>until){pos=wrap(pos+dt*.035);rail.scrollLeft=pos}
+else{var x=rail.scrollLeft,w=loopW();if(!drag&&(x<1||x>=w+1)){x=x<1?x+w-1:x-w;rail.scrollLeft=x}pos=x}}
+requestAnimationFrame(roll)}
+requestAnimationFrame(roll);
 })();
