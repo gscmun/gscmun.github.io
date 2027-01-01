@@ -341,3 +341,12 @@ nav{backdrop-filter:none;background:rgba(255,255,255,.94)}
 .dots button::after{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:99px;background:rgba(10,16,80,.2);transition:.3s}
 .dots button.on::after{width:22px;background:var(--pu)}
 }
+.st{animation-duration:64s}
+@media(prefers-reduced-motion:reduce){.st{animation:none}}
+.sp{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.sp::-webkit-scrollbar{display:none}
+.sp.drag{cursor:grabbing}
+.st{animation:none!important;width:max-content;will-change:auto}
+.sl{user-select:none;-webkit-user-select:none}
+.sl img{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.st{width:auto}}
